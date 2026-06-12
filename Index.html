@@ -1,0 +1,82 @@
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Menú Principal</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="Css/Style.css">
+        <style>
+            /* ── Márgenes y espaciado del contenido principal ── */
+ 
+            .articulo-container {
+                max-width: 860px;
+                margin: 0 auto;
+                padding: 60px 60px 100px;   /* arriba | lados | abajo */
+            }
+ 
+            /* En pantallas medianas reducir un poco los laterales */
+            @media (max-width: 960px) {
+                .articulo-container {
+                    padding: 50px 40px 80px;
+                }
+            }
+ 
+            /* En móvil, márgenes mínimos cómodos */
+            @media (max-width: 600px) {
+                .articulo-container {
+                    padding: 40px 20px 60px;
+                }
+            }
+ 
+            /* La imagen no debe romper los márgenes del contenedor */
+            .figura-imagen {
+                margin: 48px 0;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="Index.html" class="activo">Inicio</a></li>
+                    <li><a href="vista/productos.html">Productos</a></li>
+                    <li><a href="vista/contactenos.html">Contáctenos</a></li>
+                </ul>
+            </nav>
+        </header>
+ 
+        <section class="articulo-container">
+ 
+            <div class="etiqueta-categoria">Tecnología · Economía</div>
+ 
+            <h1>Noticia de la semana</h1>
+            <hr class="divisor-principal">
+ 
+            <h2>La obsesión de la industria por la IA ha disparado el precio de la RAM un 180%. China no podía haber pedido un regalo mejor</h2>
+ 
+            <hr class="divisor-secundario">
+ 
+            <p>Es hasta repetido hablar de la crisis de las memorias, pero si a finales de año avisábamos del cuello de botella que suponía la enorme demanda de servidores para IA, las cifras de este primer trimestre de 2026 han superado las previsiones más pesimistas de la industria. No estamos ante una crisis de materias primas, tampoco ante un problema logístico.</p>
+ 
+            <p>La actual escasez de memoria es el resultado de una decisión deliberada: los tres grandes fabricantes han reasignado aproximadamente el 70% de sus líneas de producción a las memorias HBM que exige la nube. Este giro hacia la rentabilidad ha dejado desatendido el mercado de consumo, algo que de forma colateral, ha servido en bandeja una oportunidad a la emergente industria de semiconductores china.</p>
+ 
+            <p><span class="destacado">Choque de precios.</span> Los datos del mercado spot no dejan lugar a dudas. Tal y como leemos en DigiTimes citando informes de Counterpoint, desde el pasado Año Nuevo Lunar los precios se han disparado a lo bestia. Los módulos para servidores de 64 GB DDR5 han saltado un <strong>130%</strong> y los SO-DIMM DDR4 (para portátiles) han registrado un incremento del <strong>180%</strong>. Esta escalada no es exclusiva de la RAM: también se está dando en las unidades de almacenamiento NAND, incluso en discos de estado sólido.</p>
+ 
+            <figure class="figura-imagen">
+                <img src="Assets/Imagen/IA Fondo.webp" alt="Memorias RAM de alta calidad">
+                <figcaption>Módulos de memoria RAM — la escasez proyectada se extiende hasta finales de 2027</figcaption>
+            </figure>
+ 
+            <p><span class="destacado">La dictadura de la IA.</span> La causa de esta sequía tiene nombre propio: HBM. Estas memorias de alto rendimiento son críticas para las GPU especializadas en inteligencia artificial. Ante los grandes márgenes de beneficio que dejan, la competencia ha virado de la cuota de mercado a la rentabilidad.</p>
+ 
+            <p><span class="destacado">Impacto en cascada.</span> Las consecuencias ya son tangibles casi en todos los eslabones de la industria. Compañías como Valve han tenido que frenar sus planes para la Steam Machine, el hardware modular de Framework ha visto encarecidos sus módulos, placas de bajo coste como la Raspberry Pi han tenido aumentos considerables e incluso fabricantes de smartphones han dejado el negocio o lo han pospuesto por un año. Otros advertían que la incapacidad para conseguir memorias hundirá los envíos de smartphones en un <strong>12,9%</strong> este 2026.</p>
+ 
+            <p>El éxito de China no se basa solo en volumen de producción, sino en madurez. El año pasado, reportes confirmaban que la arquitectura de 15 nm de CXMT había alcanzado una madurez similar a la de sus competidores surcoreanos. Y es que, lejos de conformarse con las memorias convencionales, ya dedica el 20% de su capacidad a los chips HBM3 para satisfacer la demanda interna.</p>
+ 
+            <p>Con la escasez proyectada, como mínimo, hasta finales de 2027, el mercado de consumo está encontrando en Asia una válvula de escape. Veremos si aguanta.</p>
+ 
+        </section>
+    </body>
+</html>

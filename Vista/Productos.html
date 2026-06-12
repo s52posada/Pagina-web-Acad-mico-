@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Productos</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../Css/Style.css">
+        <style>
+            /* ── Estilos específicos de productos ── */
+
+            .productos-container {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 60px 40px 100px;
+            }
+
+            /* Encabezado de sección */
+            .seccion-header {
+                text-align: center;
+                margin-bottom: 48px;
+            }
+
+            .etiqueta-seccion {
+                display: inline-block;
+                font-family: var(--fuente-cuerpo);
+                font-size: 10pt;
+                font-weight: 600;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+                color: var(--color-acento);
+                margin-bottom: 16px;
+            }
+
+            .seccion-header h1 {
+                font-family: var(--fuente-titular);
+                font-size: 32pt;
+                font-weight: 900;
+                color: var(--color-texto-principal);
+                letter-spacing: 2px;
+                margin-bottom: 12px;
+            }
+
+            .divisor-dorado {
+                border: none;
+                border-top: 3px solid var(--color-acento);
+                width: 60px;
+                margin: 0 auto 0;
+            }
+
+            /* Tabla de productos */
+            .tabla-productos {
+                width: 100%;
+                border-collapse: collapse;
+                border-spacing: 0;
+                background-color: var(--color-superficie);
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+                margin-bottom: 40px;
+            }
+
+            .tabla-productos thead tr {
+                background-color: rgba(0, 0, 0, 0.5);
+                border-bottom: 2px solid var(--color-acento);
+            }
+
+            .tabla-productos th {
+                font-family: var(--fuente-cuerpo);
+                font-size: 10pt;
+                font-weight: 700;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: var(--color-acento);
+                padding: 18px 20px;
+                text-align: left;
+                border: none;
+            }
+
+            .tabla-productos th:first-child { width: 80px; }
+            .tabla-productos th:nth-child(2) { width: auto; }
+            .tabla-productos th:nth-child(3) { width: 130px; }
+            .tabla-productos th:nth-child(4) { width: 110px; text-align: center; }
+            .tabla-productos th:nth-child(5) { width: 120px; text-align: right; }
+
+            .tabla-productos tbody tr {
+                border-bottom: 1px solid var(--color-borde);
+                transition: background-color 0.2s ease;
+                height: auto;
+            }
+
+            .tabla-productos tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .tabla-productos tbody tr:nth-child(odd) {
+                background-color: rgba(255, 255, 255, 0.02);
+            }
+
+            .tabla-productos tbody tr:nth-child(even) {
+                background-color: rgba(255, 255, 255, 0.05);
+            }
+
+            .tabla-productos tbody tr:hover {
+                background-color: rgba(232, 164, 40, 0.1);
+            }
+
+            .tabla-productos td {
+                font-family: var(--fuente-cuerpo);
+                font-size: 12pt;
+                font-weight: 300;
+                color: var(--color-texto-principal);
+                padding: 16px 20px;
+                border: none;
+                text-indent: 0;
+                text-align: left;
+                margin: 0;
+            }
+
+            .tabla-productos td:first-child {
+                font-size: 10pt;
+                color: var(--color-texto-suave);
+                font-weight: 600;
+                letter-spacing: 1px;
+            }
+
+            .tabla-productos td:nth-child(4) { text-align: center; }
+
+            .tabla-productos td:nth-child(5) {
+                text-align: right;
+                font-weight: 600;
+                color: var(--color-acento);
+                font-size: 12pt;
+            }
+
+            /* Badge de estado */
+            .badge {
+                display: inline-block;
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-size: 9pt;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            .badge-disponible {
+                background-color: rgba(40, 200, 100, 0.15);
+                color: rgb(60, 210, 110);
+                border: 1px solid rgba(40, 200, 100, 0.3);
+            }
+
+            .badge-no-disponible {
+                background-color: rgba(220, 60, 60, 0.15);
+                color: rgb(230, 80, 80);
+                border: 1px solid rgba(220, 60, 60, 0.3);
+            }
+
+            /* Footer */
+            footer {
+                background-color: rgba(0, 0, 0, 0.8);
+                border-top: 1px solid var(--color-borde);
+                padding: 40px;
+                text-align: center;
+            }
+
+            footer p {
+                font-size: 11pt;
+                color: var(--color-texto-secundario);
+                text-indent: 0;
+                text-align: center;
+                margin-bottom: 8px;
+                letter-spacing: 0.5px;
+                line-height: 1.6;
+            }
+
+            footer p:first-child {
+                font-family: var(--fuente-titular);
+                font-size: 14pt;
+                color: var(--color-acento);
+                font-style: italic;
+                margin-bottom: 16px;
+            }
+
+            footer p:last-child {
+                font-size: 9pt;
+                color: var(--color-texto-suave);
+                margin-top: 16px;
+                margin-bottom: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="../Index.html">Inicio</a></li>
+                    <li><a href="productos.html" class="activo">Productos</a></li>
+                    <li><a href="contactenos.html">Contáctenos</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="productos-container">
+
+            <div class="seccion-header">
+                <span class="etiqueta-seccion">Catálogo</span>
+                <h1>Listado de Productos</h1>
+                <hr class="divisor-dorado">
+            </div>
+
+            <table class="tabla-productos">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Producto</th>
+                        <th>Estado</th>
+                        <th>Inventario</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1000</td>
+                        <td>Mouse Genius</td>
+                        <td><span class="badge badge-disponible">Disponible</span></td>
+                        <td>12</td>
+                        <td>$120.000</td>
+                    </tr>
+                    <tr>
+                        <td>2000</td>
+                        <td>Teclado Genius</td>
+                        <td><span class="badge badge-disponible">Disponible</span></td>
+                        <td>3</td>
+                        <td>$145.000</td>
+                    </tr>
+                    <tr>
+                        <td>3000</td>
+                        <td>Parlantes Genius</td>
+                        <td><span class="badge badge-disponible">Disponible</span></td>
+                        <td>5</td>
+                        <td>$60.000</td>
+                    </tr>
+                    <tr>
+                        <td>4000</td>
+                        <td>Diademas Genius V 2.0</td>
+                        <td><span class="badge badge-no-disponible">No disponible</span></td>
+                        <td>0</td>
+                        <td>$80.000</td>
+                    </tr>
+                    <tr>
+                        <td>5000</td>
+                        <td>Mouse Genius</td>
+                        <td><span class="badge badge-disponible">Disponible</span></td>
+                        <td>12</td>
+                        <td>$120.000</td>
+                    </tr>
+                    <tr>
+                        <td>6000</td>
+                        <td>RTX 5090</td>
+                        <td><span class="badge badge-disponible">Disponible</span></td>
+                        <td>8</td>
+                        <td>$3.000.000</td>
+                    </tr>
+                    <tr>
+                        <td>7000</td>
+                        <td>RAM</td>
+                        <td><span class="badge badge-no-disponible">No Disponible</span></td>
+                        <td>0</td>
+                        <td>$1.200.000</td>
+                    </tr>
+                    <tr>
+                        <td>8000</td>
+                        <td>CD-DVD</td>
+                        <td><span class="badge badge-disponible">Disponible</span></td>
+                        <td>100</td>
+                        <td>$1.300</td>
+                    </tr>
+                    <tr>
+                        <td>9000</td>
+                        <td>CPU GAMER TENGEN UZUI (KNY DESIGN)</td>
+                        <td><span class="badge badge-disponible">Disponible</span></td>
+                        <td>7</td>
+                        <td>$9'399.000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer>
+            <p>Contáctenos</p>
+            <p>Dirección: Medellín - Antioquia</p>
+            <p>Teléfono: 322 555 78 98</p>
+            <p>Todos los derechos reservados © 2026</p>
+        </footer>
+    </body>
+</html>

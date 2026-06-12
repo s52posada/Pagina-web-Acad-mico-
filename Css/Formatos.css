@@ -1,0 +1,222 @@
+/* ============================================
+   VARIABLES GLOBALES
+   (comparte sistema de diseño con Style.css)
+   ============================================ */
+:root {
+    --color-fondo: #1a1c22;
+    --color-superficie: #22252e;
+    --color-borde: #3a3e4a;
+    --color-acento: #e8a428;
+    --color-texto-principal: #120d01;
+    --color-texto-secundario: #0f0a01;
+    --color-texto-suave: #0d0902;
+    --fuente-titular: 'Playfair Display', Georgia, serif;
+    --fuente-cuerpo: 'Source Serif 4', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --ancho-maximo: 860px;
+    --radio-borde: 8px;
+}
+
+/* ============================================
+   BODY
+   ============================================ */
+body {
+    background-image: url("../Assets/imagen/fondo.png");
+    background-color: var(--color-fondo);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 0;
+    padding-top: 90px;
+    font-family: var(--fuente-cuerpo);
+    color: var(--color-texto-principal);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   CONTENEDOR DEL ARTÍCULO
+   ============================================ */
+.articulo-container {
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+}
+
+/* ============================================
+   PÁRRAFOS
+   ============================================ */
+p {
+    font-family: var(--fuente-cuerpo);
+    font-size: 13pt;
+    font-weight: 300;
+    color: var(--color-texto-principal);
+    text-align: justify;
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+    text-indent: 2em;
+    margin-bottom: 28px;
+}
+
+p strong {
+    font-weight: 600;
+    color: var(--color-acento);
+}
+
+/* ============================================
+   TABLAS
+   ============================================ */
+table {
+    background-color: var(--color-superficie);
+    color: var(--color-texto-principal);
+    font-family: var(--fuente-cuerpo);
+    font-size: 12pt;
+    border-radius: var(--radio-borde) var(--radio-borde) 0 0;
+    padding: 20px;
+    box-shadow: -5px 3px 16px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+}
+
+th {
+    background-color: rgba(0, 0, 0, 0.4);
+    color: var(--color-acento);
+    font-size: 12pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 16px;
+    border-bottom: 2px solid var(--color-acento);
+}
+
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+tr:nth-child(odd) {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+tr {
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+tr:hover {
+    background-color: rgba(232, 164, 40, 0.15);
+    color: var(--color-acento);
+}
+
+/* ============================================
+   CLASE .titulo
+   ============================================ */
+.titulo {
+    background-color: var(--color-superficie);
+    color: var(--color-texto-principal);
+    font-family: var(--fuente-titular);
+    font-size: 20pt;
+    text-align: center;
+    font-weight: 700;
+    font-style: italic;
+    border-radius: var(--radio-borde) var(--radio-borde) 0 0;
+    text-transform: uppercase;
+    border: 2px inset var(--color-borde);
+    letter-spacing: 3px;
+    text-shadow: -2px 3px 10px rgba(0, 0, 0, 0.6);
+    padding: 18px 24px;
+    margin-bottom: 0;
+}
+
+/* ============================================
+   ETIQUETA DE CATEGORÍA
+   ============================================ */
+.etiqueta-categoria {
+    font-family: var(--fuente-cuerpo);
+    font-size: 11pt;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--color-acento);
+    margin-bottom: 28px;
+}
+
+/* ============================================
+   TEXTO DESTACADO (reemplaza <font>)
+   ============================================ */
+.destacado {
+    font-weight: 700;
+    font-style: italic;
+    color: var(--color-acento);
+    font-size: 14pt;
+}
+
+/* ============================================
+   FIGURA E IMAGEN
+   ============================================ */
+.figura-imagen {
+    margin: 48px 0;
+    text-align: center;
+}
+
+.figura-imagen img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radio-borde);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+.figura-imagen figcaption {
+    font-family: var(--fuente-cuerpo);
+    font-size: 10pt;
+    font-style: italic;
+    color: var(--color-texto-suave);
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   DIVISORES
+   ============================================ */
+.divisor-principal {
+    border: none;
+    border-top: 3px solid var(--color-acento);
+    margin: 0 auto 24px;
+    width: 80px;
+}
+
+.divisor-secundario {
+    border: none;
+    border-top: 1px solid var(--color-borde);
+    margin: 0 0 40px;
+}
+
+/* ============================================
+   TITULARES (h1, h2)
+   ============================================ */
+h1 {
+    font-family: var(--fuente-titular);
+    font-size: 18pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-texto-secundario);
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-family: var(--fuente-titular);
+    font-size: 28pt;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.3;
+    color: var(--color-texto-principal);
+    margin-bottom: 32px;
+    padding: 0 20px;
+}

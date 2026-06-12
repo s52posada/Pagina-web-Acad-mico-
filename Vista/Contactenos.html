@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contáctenos</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../Css/Style.css">
+        <style>
+            .contacto-container {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 60px 40px 100px;
+            }
+
+            .seccion-header {
+                text-align: center;
+                margin-bottom: 56px;
+            }
+
+            .etiqueta-seccion {
+                display: inline-block;
+                font-family: var(--fuente-cuerpo);
+                font-size: 10pt;
+                font-weight: 600;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+                color: var(--color-acento);
+                margin-bottom: 16px;
+            }
+
+            .seccion-header h1 {
+                font-family: var(--fuente-titular);
+                font-size: 32pt;
+                font-weight: 900;
+                color: rgb(230, 230, 230);
+                letter-spacing: 2px;
+                margin-bottom: 12px;
+            }
+
+            .divisor-dorado {
+                border: none;
+                border-top: 3px solid var(--color-acento);
+                width: 60px;
+                margin: 0 auto;
+            }
+
+            /* Grid de tarjetas */
+            .contacto-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                margin-bottom: 48px;
+            }
+
+            .tarjeta {
+                background-color: var(--color-superficie);
+                border: 1px solid var(--color-borde);
+                border-radius: 10px;
+                padding: 32px 28px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+                transition: border-color 0.2s ease, transform 0.2s ease;
+            }
+
+            .tarjeta:hover {
+                border-color: var(--color-acento);
+                transform: translateY(-2px);
+            }
+
+            .tarjeta-titulo {
+                font-family: var(--fuente-cuerpo);
+                font-size: 10pt;
+                font-weight: 700;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+                color: var(--color-acento);
+                margin-bottom: 20px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .tarjeta-titulo::before {
+                content: '';
+                display: inline-block;
+                width: 24px;
+                height: 2px;
+                background-color: var(--color-acento);
+                flex-shrink: 0;
+            }
+
+            .info-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 14px;
+                margin-bottom: 16px;
+                color: rgb(210, 210, 210);
+                font-family: var(--fuente-cuerpo);
+                font-size: 12pt;
+                font-weight: 300;
+                text-decoration: none;
+                transition: color 0.2s ease;
+                line-height: 1.6;
+            }
+
+            .info-item:hover {
+                color: var(--color-acento);
+            }
+
+            .info-icono {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                background-color: rgba(232, 164, 40, 0.1);
+                border: 1px solid rgba(232, 164, 40, 0.2);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                flex-shrink: 0;
+                margin-top: 1px;
+            }
+
+            /* Redes sociales */
+            .redes-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .red-social {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 9px 16px;
+                border-radius: 8px;
+                border: 1px solid var(--color-borde);
+                background-color: rgba(255, 255, 255, 0.03);
+                color: rgb(200, 200, 200);
+                font-family: var(--fuente-cuerpo);
+                font-size: 11pt;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                text-decoration: none;
+                transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            }
+
+            .red-social:hover {
+                border-color: var(--color-acento);
+                background-color: rgba(232, 164, 40, 0.1);
+                color: var(--color-acento);
+            }
+
+            /* Formulario */
+            .formulario-card {
+                background-color: var(--color-superficie);
+                border: 1px solid var(--color-borde);
+                border-radius: 10px;
+                padding: 40px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+
+            .formulario-titulo {
+                font-family: var(--fuente-titular);
+                font-size: 22pt;
+                font-weight: 900;
+                color: rgb(230, 230, 230);
+                letter-spacing: 1px;
+                margin-bottom: 6px;
+            }
+
+            .formulario-subtitulo {
+                font-family: var(--fuente-cuerpo);
+                font-size: 11pt;
+                font-weight: 300;
+                color: var(--color-texto-suave);
+                margin-bottom: 32px;
+                text-indent: 0;
+                text-align: left;
+                letter-spacing: 0.5px;
+                line-height: 1.6;
+            }
+
+            .campo-grupo {
+                margin-bottom: 20px;
+            }
+
+            .campo-label {
+                display: block;
+                font-family: var(--fuente-cuerpo);
+                font-size: 9pt;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--color-acento);
+                margin-bottom: 8px;
+            }
+
+            .campo-input {
+                font-family: var(--fuente-cuerpo);
+                font-size: 12pt;
+                width: 100%;
+                height: 44px;
+                border-radius: 5px;
+                border: 1px solid var(--color-borde);
+                background-color: rgba(0, 0, 0, 0.35);
+                color: rgb(220, 220, 220);
+                padding: 0 16px;
+                outline: none;
+                transition: border-color 0.2s ease;
+            }
+
+            .campo-input:focus {
+                border-color: var(--color-acento);
+            }
+
+            .campo-input::placeholder {
+                color: rgb(100, 100, 100);
+            }
+
+            .campo-textarea {
+                font-family: var(--fuente-cuerpo);
+                font-size: 12pt;
+                width: 100%;
+                height: 140px;
+                border-radius: 5px;
+                border: 1px solid var(--color-borde);
+                background-color: rgba(0, 0, 0, 0.35);
+                color: rgb(220, 220, 220);
+                padding: 12px 16px;
+                outline: none;
+                resize: vertical;
+                transition: border-color 0.2s ease;
+                line-height: 1.6;
+            }
+
+            .campo-textarea:focus {
+                border-color: var(--color-acento);
+            }
+
+            .campo-textarea::placeholder {
+                color: rgb(100, 100, 100);
+            }
+
+            .campo-fila {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .boton-enviar {
+                width: 100%;
+                height: 48px;
+                border: 0;
+                border-radius: 5px;
+                background-color: var(--color-acento);
+                color: rgb(20, 20, 20);
+                font-family: var(--fuente-cuerpo);
+                font-size: 12pt;
+                font-weight: 700;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                cursor: pointer;
+                margin-top: 8px;
+                transition: background-color 0.2s ease, transform 0.1s ease;
+            }
+
+            .boton-enviar:hover {
+                background-color: rgb(255, 195, 80);
+                transform: translateY(-1px);
+            }
+
+            .boton-enviar:active {
+                transform: translateY(0);
+            }
+
+            /* Footer */
+            footer {
+                background-color: rgba(0, 0, 0, 0.8);
+                border-top: 1px solid var(--color-borde);
+                padding: 40px;
+                text-align: center;
+            }
+
+            footer p {
+                font-size: 11pt;
+                color: rgb(160, 160, 160);
+                text-indent: 0;
+                text-align: center;
+                margin-bottom: 8px;
+                letter-spacing: 0.5px;
+                line-height: 1.6;
+            }
+
+            footer p:first-child {
+                font-family: var(--fuente-titular);
+                font-size: 14pt;
+                color: var(--color-acento);
+                font-style: italic;
+                margin-bottom: 16px;
+            }
+
+            footer p:last-child {
+                font-size: 9pt;
+                color: var(--color-texto-suave);
+                margin-top: 16px;
+                margin-bottom: 0;
+            }
+
+            /* Responsive */
+            @media (max-width: 700px) {
+                .contacto-grid { grid-template-columns: 1fr; }
+                .campo-fila { grid-template-columns: 1fr; }
+                .contacto-container { padding: 40px 20px 60px; }
+                .formulario-card { padding: 28px 20px; }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="../Index.html">Inicio</a></li>
+                    <li><a href="Productos.html">Productos</a></li>
+                    <li><a href="Contactenos.html" class="activo">Contáctenos</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="contacto-container">
+
+            <div class="seccion-header">
+                <span class="etiqueta-seccion">Atención al Cliente</span>
+                <h1>Contáctenos</h1>
+                <hr class="divisor-dorado">
+            </div>
+
+            <div class="contacto-grid">
+
+                <!-- Teléfonos -->
+                <div class="tarjeta">
+                    <div class="tarjeta-titulo">Teléfonos</div>
+                    <a class="info-item" href="tel:+57 3225557898">
+                        <span class="info-icono">📞</span>
+                        322 555 78 98
+                    </a>
+                    <a class="info-item" href="tel:+57 6045552030">
+                        <span class="info-icono">☎️</span>
+                        (604) 555 20 30
+                    </a>
+                    <a class="info-item" href="tel:+57 3104449201">
+                        <span class="info-icono">📱</span>
+                        310 444 92 01
+                    </a>
+                </div>
+
+                <!-- Mensajería -->
+                <div class="tarjeta">
+                    <div class="tarjeta-titulo">Mensajería</div>
+                    <a class="info-item" href="https://wa.me/57 3225557898" target="_blank">
+                        <span class="info-icono">💬</span>
+                        WhatsApp: 322 555 78 98
+                    </a>
+                    <a class="info-item" href="https://t.me/techstore_med" target="_blank">
+                        <span class="info-icono">✈️</span>
+                        Telegram: @techstore_med
+                    </a>
+                    <a class="info-item" href="mailto:contacto@techstore.com.co">
+                        <span class="info-icono">✉️</span>
+                        contacto@techstore.com.co
+                    </a>
+                </div>
+
+                <!-- Ubicación -->
+                <div class="tarjeta">
+                    <div class="tarjeta-titulo">Ubicación y Horario</div>
+                    <div class="info-item">
+                        <span class="info-icono">📍</span>
+                        <span>Calle 50 #45-23, El Poblado<br>Medellín, Antioquia</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icono">🕒</span>
+                        <span>Lun – Vie: 8:00 am – 6:00 pm<br>Sábado: 9:00 am – 2:00 pm</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icono">🗺️</span>
+                        <span>A 2 cuadras del Metro<br>Estación El Poblado</span>
+                    </div>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div class="tarjeta">
+                    <div class="tarjeta-titulo">Redes Sociales</div>
+                    <div class="redes-grid">
+                        <a class="red-social" href="#" target="_blank">
+                            <span>📘</span> Facebook
+                        </a>
+                        <a class="red-social" href="#" target="_blank">
+                            <span>📷</span> Instagram
+                        </a>
+                        <a class="red-social" href="#" target="_blank">
+                            <span>🐦</span> Twitter / X
+                        </a>
+                        <a class="red-social" href="#" target="_blank">
+                            <span>▶️</span> YouTube
+                        </a>
+                        <a class="red-social" href="#" target="_blank">
+                            <span>💼</span> LinkedIn
+                        </a>
+                        <a class="red-social" href="#" target="_blank">
+                            <span>🎵</span> TikTok
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Formulario de contacto -->
+            <div class="formulario-card">
+                <div class="formulario-titulo">Envíenos un Mensaje</div>
+                <p class="formulario-subtitulo">Complete el formulario y nos pondremos en contacto con usted a la mayor brevedad posible.</p>
+
+                <form>
+                    <div class="campo-fila">
+                        <div class="campo-grupo">
+                            <label class="campo-label" for="nombre">Nombre</label>
+                            <input class="campo-input" type="text" id="nombre" name="nombre" placeholder="Su nombre completo">
+                        </div>
+                        <div class="campo-grupo">
+                            <label class="campo-label" for="email">Correo Electrónico</label>
+                            <input class="campo-input" type="email" id="email" name="email" placeholder="correo@ejemplo.com">
+                        </div>
+                    </div>
+                    <div class="campo-fila">
+                        <div class="campo-grupo">
+                            <label class="campo-label" for="telefono">Teléfono</label>
+                            <input class="campo-input" type="tel" id="telefono" name="telefono" placeholder="300 000 00 00">
+                        </div>
+                        <div class="campo-grupo">
+                            <label class="campo-label" for="asunto">Asunto</label>
+                            <input class="campo-input" type="text" id="asunto" name="asunto" placeholder="¿En qué le podemos ayudar?">
+                        </div>
+                    </div>
+                    <div class="campo-grupo">
+                        <label class="campo-label" for="mensaje">Mensaje</label>
+                        <textarea class="campo-textarea" id="mensaje" name="mensaje" placeholder="Escriba su mensaje aquí..."></textarea>
+                    </div>
+                    <button class="boton-enviar" type="submit">Enviar Mensaje</button>
+                </form>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>TechStore — Medellín</p>
+            <p>Calle 10 #45-23, El Poblado, Medellín - Antioquia</p>
+            <p>Teléfono: 322 555 78 98 &nbsp;|&nbsp; WhatsApp: 322 555 78 98 &nbsp;|&nbsp; contacto@techstore.com.co</p>
+            <p>Todos los derechos reservados © 2026</p>
+        </footer>
+    </body>
+</html>
